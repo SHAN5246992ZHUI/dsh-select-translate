@@ -196,3 +196,19 @@ test('长英文段落不会因为"每个 token 重复计一次边距"而提前�
   }
   assert.ok(draws.length > 1)
 })
+
+test('超宽 token（长 URL / 无空格长串）按字符断行，不会冲出右内边距', () => {
+  const { painter, draws } = setup()
+  // 141 个 ASCII 字符 ≈ 1163 DIP，远超 344 的正文宽。
+  const url = 'https://example.com/' + 'a'.repeat(120)
+  paint(painter, url)
+
+  assert.ok(draws.length > 1, '长 URL 应被拆成多行')
+  for (const draw of draws) {
+    assert.ok(
+      advanceWidth(draw.text, SIZE) + SIZE / 3 - SIZE * 0.4 <= BODY_W + 0.01,
+      `第 ${draws.indexOf(draw) + 1} 行超出正文宽度`,
+    )
+  }
+})
+
