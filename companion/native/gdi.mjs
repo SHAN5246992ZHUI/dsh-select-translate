@@ -228,7 +228,25 @@ export function createGdi(koffi) {
        */
       paragraph(text, x, y, w, { size = 14, lineHeight = null, color = 0xff000000, bold = false, mono = false, maxHeight = Infinity, dryRun = false, indent = 0 } = {}) {
         const lh = lineHeight ?? Math.round(size * 1.55)
-        const tokens = tokenize(text, { bold, mono, size, measure: (t, opts) => this.measure(t, opts) })
+        const rawTokens = tokenize(text, { bold, mono, size, measure: (t, opts) => this.measure(t, opts) })
+        // 单个 token 比整行还宽时（URL、长英文单词、无空格代码），逐 token 断行会让它
+        // 整段冲向右边、吃掉右侧内边距。这里先把它拆成单字符 token，让换行能落在任意位置。
+        const tokens = []
+        for (const tk of rawTokens) {
+          if (tk.break === true || !(tk.width > w)) {
+            tokens.push(tk)
+            continue
+          }
+          for (const char of tk.text) {
+            tokens.push({
+              text: char,
+              width: this.measure(char, { size: tk.size, bold: tk.bold, mono: tk.mono }).width,
+              size: tk.size,
+              bold: tk.bold,
+              mono: tk.mono,
+            })
+          }
+        }
         let cursorX = x
         let cursorY = y
         let firstLine = true
