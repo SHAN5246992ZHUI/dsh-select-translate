@@ -49,7 +49,7 @@ cd dsh-select-translate
 pnpm test            # 等价于 node --test "test/**/*.test.mjs"
 ```
 
-零依赖：只用内置 `node:test`，不需要 DSH、不需要 koffi、不需要真实 Windows 桌面。当前 **156 个**。
+零依赖：只用内置 `node:test`，不需要 DSH、不需要 koffi、不需要真实 Windows 桌面。当前 **157 个**。
 
 | 测试文件 | 钉住的东西 |
 |---|---|

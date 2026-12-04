@@ -127,7 +127,7 @@ dsh plugin --profile web add github:SHAN5246992ZHUI/dsh-select-translate
 想改代码、跑测试、看实现细节，见 **[docs/DEVELOPMENT.md](https://github.com/SHAN5246992ZHUI/dsh-select-translate/blob/main/docs/DEVELOPMENT.md)**。
 
 - 纯 JS，无构建步骤
-- 单测 **156 个**（零依赖，`pnpm test`）
+- 单测 **157 个**（零依赖，`pnpm test`）
 - 真进程冒烟检查覆盖取词、落位、真译文、长文本、小图标模式
 
 ## 📄 许可与致谢
@@ -138,3 +138,5 @@ dsh plugin --profile web add github:SHAN5246992ZHUI/dsh-select-translate
 上游的许可原文与逐文件改动说明在 [THIRD-PARTY-NOTICES.md](https://github.com/SHAN5246992ZHUI/dsh-select-translate/blob/main/THIRD-PARTY-NOTICES.md)——
 
 **感谢 @fyisgod 把这套 Windows 取词内核开源出来，这个插件能跑起来靠的就是它。**
+
+本次 **0.1.6** 的长 token 断行修复由 [@Assassink8](https://github.com/Assassink8) 贡献（[PR #2](https://github.com/SHAN5246992ZHUI/dsh-select-translate/pull/2)），特此致谢。
