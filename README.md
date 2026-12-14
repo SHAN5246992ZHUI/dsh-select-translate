@@ -95,6 +95,7 @@ dsh plugin --profile web add github:SHAN5246992ZHUI/dsh-select-translate
 - **以管理员权限运行的应用取不到词**（Windows UIPI 限制），这是预期行为，不是故障。
 - 取词走 UI Automation，**WPS / Office 不在支持范围**——取不到就安静地不弹。
 - 单次原文上限 **15000 字**。
+- **已在 DSH 0.3.0-rc.1 上验证**；0.1.6 在 0.3 上会因插件路由鉴权返回 401、无法翻译，请使用 **0.1.7 或更新版本**。
 
 ## ❓ 常见问题
 
