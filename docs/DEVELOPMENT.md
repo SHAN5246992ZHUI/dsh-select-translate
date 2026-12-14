@@ -113,6 +113,7 @@ node test/support/smoke-companion.mjs --long     # 追加 4000 字真翻译 + �
 - 宿主路由挂在 DSH 的 `/api` 鉴权栅栏之外，所以除 `/ping` 外都要求请求头 `x-dsh-select-translate-token`（每次启动随机生成）。
 - **为什么能挡住网页**：带自定义头的跨源请求会先触发 CORS 预检，而本插件从不回 CORS 头，浏览器根本不会把请求发出去。
 - **边界**：能扫本机端口、能读文件的本地进程仍然拿得到令牌（运行时文件里有）。这道锁防的是网页与顺手一发的脚本，不是同用户的恶意程序。
+- **DSH 0.3.0-rc.1 起**：`webServer` 路由默认 `auth: 'required'`，没有会话凭据的请求会在进入 handler 前直接 401。插件必须显式声明 `auth: 'anonymous'`，鉴权仍由上面的插件令牌负责（`test/host.test.mjs` 有断言）。
 
 排障端点（伴生进程自己的端口，**不走 Web 载体**）：`GET /status`、`POST /simulate`、`POST /probe`、
 `POST /diagnose`、`POST /measure`、`POST /scroll`、`POST /hittest`、`POST /where` 等。

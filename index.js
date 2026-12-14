@@ -549,6 +549,10 @@ export function apply(ctx) {
       ctx.webServer.register({
         kind: 'prefix',
         path: API_PREFIX,
+        // DSH 0.3 起 webServer 路由默认 auth: 'required'（未带会话凭据的请求在进入 handler 前
+        // 直接 401）。本插件不在 `/api` 栅栏下，自己用 `x-dsh-select-translate-token` 鉴权，
+        // 因此这里必须显式声明 anonymous，否则 /ping、/translate、/settings 全部 401。
+        auth: 'anonymous',
         handler: (req, res) => {
           void (async () => {
             const url = new URL(String(req.url ?? '/'), 'http://127.0.0.1')

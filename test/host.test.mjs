@@ -382,6 +382,7 @@ test('isAuthorizedToken：只有长度与内容都对的令牌才放行', async 
 test('宿主路由真的挂了令牌守卫：非 /ping 401、/ping 放行、带对令牌 200', async () => {
   const { apply, getApiToken } = await import('../index.js')
   let handler = null
+  let registeredRoute = null
   const ctx = {
     logger: { info() {}, warn() {} },
     effect: (fn) => {
@@ -389,6 +390,7 @@ test('宿主路由真的挂了令牌守卫：非 /ping 401、/ping 放行、带�
     },
     webServer: {
       register: (route) => {
+        registeredRoute = route
         handler = route.handler
       },
     },
@@ -399,6 +401,9 @@ test('宿主路由真的挂了令牌守卫：非 /ping 401、/ping 放行、带�
   }
   apply(ctx)
   assert.equal(typeof handler, 'function', 'apply 应该注册了路由')
+  // DSH 0.3 起 webServer 路由默认 auth: 'required'，未带会话凭据的请求会在进入 handler 前
+  // 直接 401；本插件必须显式声明 anonymous，再由 x-dsh-select-translate-token 自己鉴权。
+  assert.equal(registeredRoute?.auth, 'anonymous', 'DSH 0.3+ 路由必须显式 auth: anonymous')
 
   const call = (path, headers) => {
     const res = {
